@@ -7,9 +7,9 @@ I found only one existing plugin doing the same, TRP3 Tooltip, and it depended o
 ## What it shows
 
 - **Header:** roleplay name in the profile's color, with its icon, short title and an [OOC] tag
-- **Profile:** full title, custom race, class and guild, relation, pronouns, voice reference, zone, Currently and OOC text
+- **Profile:** full title, custom race, class and guild, relation, pronouns, voice reference, zone, "At first glance" items, Currently and OOC text
 - **Status:** unread description, notes and walk-up icons, and the player's roleplay addon and version
-- **Pets and companions:** profile name, icon, title and owner
+- **Pets and companions:** profile name, icon, title, owner and "At first glance" items
 - **Mounts:** the mount's profile, on its rider's tooltip
 
 Ignored characters and profiles caught by Total RP 3's mature filter stay hidden.
@@ -41,7 +41,7 @@ Elements follow Total RP 3's own tooltip settings where it has one, until you ch
 | `/prettyrp reset` | Follows Total RP 3's settings again |
 | `/prettyrp trp3 on` or `off` | Switches Total RP 3's own tooltip and reloads the interface |
 
-Elements: `name`, `icon`, `title`, `fulltitle`, `raceclass`, `guild`, `relation`, `currently`, `ooc`, `pronouns`, `voice`, `zone`, `notes`, `client`, `pets`, `mounts`.
+Elements: `name`, `icon`, `title`, `fulltitle`, `raceclass`, `guild`, `relation`, `glances`, `currently`, `ooc`, `pronouns`, `voice`, `zone`, `notes`, `client`, `pets`, `mounts`.
 
 ## Known limits
 

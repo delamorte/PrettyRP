@@ -25,6 +25,8 @@ ns.ELEMENTS = {
         tip = "Shows the profile's voice reference." },
     { key = "zone", label = "Zone", trp = "tooltip_char_zone",
         tip = "Shows where they are when they aren't in your zone." },
+    { key = "glances", label = "At first glance",
+        tip = "Shows the icons and titles of the profile's \"At first glance\" items, on players and pets." },
     { key = "currently", label = "Currently", trp = "tooltip_char_current",
         tip = "Shows what the character is currently doing." },
     { key = "ooc", label = "Other information (OOC)", trp = "tooltip_char_ooc",

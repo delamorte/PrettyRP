@@ -10,6 +10,9 @@ local UNREAD_ICON = RESOURCES .. "ui-icon-unread:18:18|t"
 local NOTES_ICON = RESOURCES .. "ui-icon-note:18:18|t"
 local WALKUP_ICON = RESOURCES .. "ui-icon-walkup:18:18|t"
 local HEADER_ICON_SIZE = 18
+local GLANCE_ICON_SIZE = 16
+local GLANCE_SLOTS = 5
+local GLANCE_LENGTH = 60
 local RELATION_FULL = 3
 
 local function filled(text)
@@ -104,6 +107,27 @@ end
 local function titleRow(title)
     title = crop(title:gsub("%s+", " "), TRP3_TooltipCroppingConstants.Title)
     return { "< " .. title .. " >", color = configColor("tooltip_title_color", "ff8000") }
+end
+
+-- The profile's active "At first glance" slots, one line each: the icon and
+-- the title, or the start of the text when there is no title.
+local function addGlances(rows, glances, main, secondary)
+    if not glances or not ns.shows("glances") then return end
+    local labeled
+    for slot = 1, GLANCE_SLOTS do
+        local glance = glances[tostring(slot)]
+        if glance and glance.AC then
+            if not labeled then
+                labeled = true
+                if #rows > 0 then rows[#rows + 1] = {} end
+                rows[#rows + 1] = { TRP3_API.loc.REG_PLAYER_GLANCE, color = main }
+            end
+            local icon = TRP3_IconUtil.IsValidIcon(glance.IC) and glance.IC or TRP3_InterfaceIconIDs.Default
+            local text = (filled(glance.TI) or filled(glance.TX) or "..."):gsub("%s+", " ")
+            rows[#rows + 1] = { TRP3_MarkupUtil.GenerateIconMarkup(icon, { size = GLANCE_ICON_SIZE })
+                .. " " .. crop(text, GLANCE_LENGTH), color = secondary }
+        end
+    end
 end
 
 -- Total RP 3 keeps separate tooltip settings for pets and mounts.
@@ -247,6 +271,8 @@ local function characterView(id, unit)
         end
     end
 
+    addGlances(rows, profile.misc and profile.misc.PE, main, secondary)
+
     local currently, ooc = filled(status.CU), filled(status.CO)
     if currently and ns.shows("currently") then paragraph(loc.DB_STATUS_CURRENTLY, currently) end
     if ooc and ns.shows("ooc") then paragraph(loc.DB_STATUS_CURRENTLY_OOC, ooc) end
@@ -293,6 +319,8 @@ local function companionView(fullID)
         view.rows[#view.rows + 1] = { loc.REG_COMPANION_TF_OWNER:format(ownerName),
             color = configColor("tooltip_main_color", "ffffff") }
     end
+    addGlances(view.rows, profile.PE, configColor("tooltip_main_color", "ffffff"),
+        configColor("tooltip_secondary_color", "ffc000"))
     if not isMine and data.read == false and companionShows("notif") then
         view.rows[#view.rows + 1] = { UNREAD_ICON }
     end
