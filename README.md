@@ -1,6 +1,6 @@
 # PrettyRP
 
-A World of Warcraft: Forever addon that shows [Total RP 3](https://www.curseforge.com/wow/addons/total-rp-3) profiles inside [PrettyTooltip](https://github.com/FallenShard/PrettyTooltip)'s tooltips.
+A World of Warcraft: Forever addon that shows [Total RP 3](https://github.com/Total-RP/Total-RP-3) profiles inside [PrettyTooltip](https://github.com/FallenShard/PrettyTooltip)'s tooltips.
 
 I found only one existing plugin doing the same, TRP3 Tooltip, and it depended on DaylightUI which I'm not using.
 
@@ -51,7 +51,12 @@ Elements: `name`, `icon`, `title`, `fulltitle`, `raceclass`, `guild`, `relation`
 
 ## Credits
 
-Written with [Claude](https://claude.com/claude-code), Anthropic's AI assistant.
+PrettyRP builds on two addons:
+
+- **[Total RP 3](https://github.com/Total-RP/Total-RP-3)**, created by Telkostrasz and Ellypse, and developed by Solanya, Meorawr, Sælorable, Raenore and [other contributors](https://github.com/Total-RP/Total-RP-3/graphs/contributors)
+- **[PrettyTooltip](https://github.com/FallenShard/PrettyTooltip)**, created by [FallenShard](https://github.com/FallenShard)
+
+PrettyRP was written with [Claude](https://claude.com/claude-code), Anthropic's AI assistant.
 
 ## License
 
