@@ -17,8 +17,6 @@ Ignored characters and profiles caught by Total RP 3's mature filter stay hidden
 - PrettyTooltip, with its Players and NPCs panels on
 - Total RP 3, with its own tooltip off (`/prettyrp trp3 off`)
 
-PrettyRP stays off while "TRP3 Tooltip (DaylightUI Plugin)" is loaded, as both would add the same profile.
-
 ## Installation
 
 Put the files in a folder named `PrettyRP` in `World of Warcraft/_forever_/Interface/AddOns/`, then restart the game. If you download the repository as a ZIP, rename the extracted `PrettyRP-main` folder to `PrettyRP`.
