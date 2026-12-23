@@ -1,6 +1,6 @@
 # PrettyRP
 
-A World of Warcraft: Forever addon that shows [Total RP 3](https://www.curseforge.com/wow/addons/total-rp-3) profiles inside [PrettyTooltip](https://github.com/FallenShard/PrettyTooltip)'s tooltips, so you get one tooltip instead of two.
+A World of Warcraft: Forever addon that shows [Total RP 3](https://www.curseforge.com/wow/addons/total-rp-3) profiles inside [PrettyTooltip](https://github.com/FallenShard/PrettyTooltip)'s tooltips.
 
 ## What it shows
 
