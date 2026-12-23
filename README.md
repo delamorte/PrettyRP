@@ -2,6 +2,8 @@
 
 A World of Warcraft: Forever addon that shows [Total RP 3](https://www.curseforge.com/wow/addons/total-rp-3) profiles inside [PrettyTooltip](https://github.com/FallenShard/PrettyTooltip)'s tooltips.
 
+I found only one existing plugin doing the same, TRP3 Tooltip, and it depended on DaylightUI which I'm not using.
+
 ## What it shows
 
 - **Header:** roleplay name in the profile's color, with its icon, short title and an [OOC] tag
@@ -16,6 +18,8 @@ Ignored characters and profiles caught by Total RP 3's mature filter stay hidden
 
 - PrettyTooltip, with its Players and NPCs panels on
 - Total RP 3, with its own tooltip off (`/prettyrp trp3 off`)
+
+PrettyRP stays off while "TRP3 Tooltip (DaylightUI Plugin)" is loaded, as both would add the same profile.
 
 ## Installation
 
