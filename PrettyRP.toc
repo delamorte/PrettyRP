@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: PrettyRP
 ## Notes: Shows Total RP 3 profiles inside PrettyTooltip's player and pet tooltips, mounts included.
-## Version: 1.2.0
+## Version: 1.2.1
 ## Category: Roleplay
 ## IconTexture: Interface\AddOns\totalRP3\Resources\trp3minimap
 ## Dependencies: totalRP3
