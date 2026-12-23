@@ -11,7 +11,7 @@ local REFRESH_DELAY = .1
 local ready = false
 local failed = false
 
-local function say(text) print(PREFIX .. text) end
+function ns.say(text) print(PREFIX .. text) end
 
 -- Values the game hides from addons, as in some fights and arenas.
 function ns.isSecret(value)
@@ -120,28 +120,35 @@ local function profileChanged(_, id)
     waiting[id or "all"] = true
 end
 
--- Total RP 3 saves this the same way on its Modules page.
-local function setTRP3Tooltip(on)
+-- Total RP 3 saves this the same way on its Modules page, and its modules
+-- start switched on.
+function ns.trp3TooltipOn()
+    local modules = ns.trpValue("MODULE_ACTIVATION", nil)
+    return not modules or modules[TRP3_TOOLTIPS] ~= false
+end
+
+function ns.setTRP3Tooltip(on)
     if InCombatLockdown() then
-        say("the interface can't reload in combat. Try again afterwards.")
+        ns.say("the interface can't reload in combat. Try again afterwards.")
         return
     end
+    TRP3_Configuration.MODULE_ACTIVATION = TRP3_Configuration.MODULE_ACTIVATION or {}
     TRP3_Configuration.MODULE_ACTIVATION[TRP3_TOOLTIPS] = on
     ReloadUI()
 end
 
 local function start()
     if not C_AddOns.IsAddOnLoaded("PrettyTooltip") then
-        say("PrettyTooltip isn't loaded, so there is nothing to add profiles to.")
+        ns.say("PrettyTooltip isn't loaded, so there is nothing to add profiles to.")
         return
     end
     if C_AddOns.IsAddOnLoaded(OTHER_PLUGIN) then
-        say("staying off, because \"TRP3 Tooltip (DaylightUI Plugin)\" already adds profiles. "
+        ns.say("staying off, because \"TRP3 Tooltip (DaylightUI Plugin)\" already adds profiles. "
             .. "Disable it in the addon list to use PrettyRP.")
         return
     end
     if TRP3_API.module.isModuleLoaded(TRP3_TOOLTIPS) then
-        say("Total RP 3 is showing its own tooltip, which replaces PrettyTooltip's. "
+        ns.say("Total RP 3 is showing its own tooltip, which replaces PrettyTooltip's. "
             .. "Type |cffffffff/prettyrp trp3 off|r to turn it off (reloads the interface).")
         return
     end
@@ -157,25 +164,34 @@ loader:SetScript("OnEvent", function(self, _, name)
     if name ~= addonName then return end
     self:UnregisterEvent("ADDON_LOADED")
     PrettyRPDB = PrettyRPDB or {}
+    guarded(ns.registerOptions)
 end)
+
+local function list()
+    ns.say("type |cffffffff/prettyrp <element>|r to switch one on or off:")
+    for _, element in ipairs(ns.ELEMENTS) do
+        print(("  |cffffffff%s|r %s - %s"):format(element.key,
+            ns.shows(element.key) and "|cff40ff40on|r" or "|cffff4040off|r", element.label))
+    end
+    print("  |cffffffffreset|r - follow Total RP 3's settings again")
+    print("  |cfffffffftrp3 on|r / |cffffffffoff|r - Total RP 3's own tooltip (reloads the interface)")
+end
 
 SLASH_PRETTYRP1 = "/prettyrp"
 SlashCmdList.PRETTYRP = function(message)
     local command, argument = strtrim(message or ""):lower():match("^(%S*)%s*(.-)$")
-    if command == "trp3" and (argument == "on" or argument == "off") then
-        setTRP3Tooltip(argument == "on")
+    if command == "" then
+        if not ns.openOptions() then list() end
+    elseif command == "trp3" and (argument == "on" or argument == "off") then
+        ns.setTRP3Tooltip(argument == "on")
     elseif command == "reset" then
         PrettyRPDB = {}
-        say("every element follows Total RP 3's settings again.")
+        ns.refreshOptions()
+        ns.say("every element follows Total RP 3's settings again.")
     elseif ns.toggle(command) then
-        say(command .. " is now " .. (ns.shows(command) and "on" or "off") .. ".")
+        ns.refreshOptions()
+        ns.say(command .. " is now " .. (ns.shows(command) and "on" or "off") .. ".")
     else
-        say("type |cffffffff/prettyrp <element>|r to switch one on or off:")
-        for _, element in ipairs(ns.ELEMENTS) do
-            print(("  |cffffffff%s|r %s - %s"):format(element.key,
-                ns.shows(element.key) and "|cff40ff40on|r" or "|cffff4040off|r", element.label))
-        end
-        print("  |cffffffffreset|r - follow Total RP 3's settings again")
-        print("  |cfffffffftrp3 on|r / |cffffffffoff|r - Total RP 3's own tooltip (reloads the interface)")
+        list()
     end
 end

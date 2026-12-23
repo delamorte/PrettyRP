@@ -1,25 +1,42 @@
 -- What to show. Every element follows Total RP 3's own tooltip setting until
--- it is switched here (/prettyrp <element>).
+-- it is switched here, on the settings page (Options.lua) or by /prettyrp.
 local _, ns = ...
 
 -- trp: the Total RP 3 setting an element follows; without one it starts on.
+-- section: starts a new group on the settings page.
 ns.ELEMENTS = {
-    { key = "name", label = "Roleplay name in PrettyTooltip's header" },
-    { key = "icon", label = "Profile icon", trp = "tooltip_char_icons" },
-    { key = "title", label = "Short title", trp = "tooltip_char_title" },
-    { key = "fulltitle", label = "Full title", trp = "tooltip_char_ft" },
-    { key = "raceclass", label = "Custom race and class", trp = "tooltip_char_rc" },
-    { key = "guild", label = "Custom guild", trp = "tooltip_char_guild" },
-    { key = "relation", label = "Your relation with them", trp = "tooltip_char_relation_line" },
-    { key = "currently", label = "Currently", trp = "tooltip_char_current" },
-    { key = "ooc", label = "Other information (OOC)", trp = "tooltip_char_ooc" },
-    { key = "pronouns", label = "Pronouns", trp = "tooltip_char_pronouns" },
-    { key = "voice", label = "Voice reference", trp = "tooltip_char_voice_reference" },
-    { key = "zone", label = "Zone, when not yours", trp = "tooltip_char_zone" },
-    { key = "notes", label = "Unread, notes and walk-up icons", trp = "tooltip_char_notif" },
-    { key = "client", label = "Roleplay addon and version", trp = "tooltip_char_client" },
-    { key = "pets", label = "Pet and companion profiles" },
-    { key = "mounts", label = "Mount profiles, on their rider" },
+    { key = "name", section = "Header", label = "Roleplay name",
+        tip = "Replaces the character's name at the top of the tooltip. When off, the roleplay name is the first line below." },
+    { key = "icon", label = "Profile icon", trp = "tooltip_char_icons",
+        tip = "Shows the profile's icon before the roleplay name." },
+    { key = "title", label = "Short title", trp = "tooltip_char_title",
+        tip = "Shows the profile's short title before the roleplay name." },
+    { key = "fulltitle", section = "Profile", label = "Full title", trp = "tooltip_char_ft",
+        tip = "Shows the profile's full title." },
+    { key = "raceclass", label = "Custom race and class", trp = "tooltip_char_rc",
+        tip = "Shows the profile's race and class when they differ from the character's." },
+    { key = "guild", label = "Custom guild", trp = "tooltip_char_guild",
+        tip = "Shows the profile's guild and rank. PrettyTooltip shows the character's real guild itself." },
+    { key = "relation", label = "Relation", trp = "tooltip_char_relation_line",
+        tip = "Shows the relation you set with them in Total RP 3." },
+    { key = "pronouns", label = "Pronouns", trp = "tooltip_char_pronouns",
+        tip = "Shows the profile's pronouns." },
+    { key = "voice", label = "Voice reference", trp = "tooltip_char_voice_reference",
+        tip = "Shows the profile's voice reference." },
+    { key = "zone", label = "Zone", trp = "tooltip_char_zone",
+        tip = "Shows where they are when they aren't in your zone." },
+    { key = "currently", label = "Currently", trp = "tooltip_char_current",
+        tip = "Shows what the character is currently doing." },
+    { key = "ooc", label = "Other information (OOC)", trp = "tooltip_char_ooc",
+        tip = "Shows the player's out-of-character information." },
+    { key = "notes", label = "Status icons", trp = "tooltip_char_notif",
+        tip = "Shows icons for an unread description, your own notes and players who welcome walk-ups." },
+    { key = "client", label = "Roleplay addon and version", trp = "tooltip_char_client",
+        tip = "Shows which roleplay addon they use." },
+    { key = "pets", section = "Companions", label = "Pets",
+        tip = "Shows the profiles of pets and companions when you hover over them." },
+    { key = "mounts", label = "Mounts",
+        tip = "Shows a mount's profile when you hover over its rider." },
 }
 
 local byKey = {}
@@ -44,16 +61,28 @@ local function trpShows(element)
     return value ~= false
 end
 
-function ns.shows(key)
-    local own = PrettyRPDB and PrettyRPDB[key]
-    if own ~= nil then return own end
+-- What an element does until it is switched here.
+function ns.default(key)
     local element = byKey[key]
     return not element.trp or trpShows(element)
 end
 
+function ns.shows(key)
+    local own = PrettyRPDB and PrettyRPDB[key]
+    if own ~= nil then return own end
+    return ns.default(key)
+end
+
+-- Only a choice that differs is kept, so an element set back to its default
+-- follows Total RP 3 again.
+function ns.set(key, shown)
+    if shown == ns.default(key) then shown = nil end
+    PrettyRPDB[key] = shown
+end
+
 function ns.toggle(key)
     if not byKey[key] then return end
-    PrettyRPDB[key] = not ns.shows(key)
+    ns.set(key, not ns.shows(key))
     return true
 end
 

@@ -23,13 +23,18 @@ PrettyRP stays off while "TRP3 Tooltip (DaylightUI Plugin)" is loaded, as both w
 
 Put the files in a folder named `PrettyRP` in `World of Warcraft/_forever_/Interface/AddOns/`, then restart the game. If you download the repository as a ZIP, rename the extracted `PrettyRP-main` folder to `PrettyRP`.
 
-## Commands
+## Settings
 
-Elements follow Total RP 3's own tooltip settings where it has one, until you switch them here.
+Type `/prettyrp`, or open Options > AddOns > PrettyRP, to choose what to show. Changes apply the next time a tooltip opens.
+
+Elements follow Total RP 3's own tooltip settings where it has one, until you change them here. The page's Defaults button makes them follow Total RP 3 again.
+
+## Commands
 
 | Command | What it does |
 | --- | --- |
-| `/prettyrp` | Lists every element and whether it is on |
+| `/prettyrp` | Opens the settings page |
+| `/prettyrp list` | Lists every element and whether it is on |
 | `/prettyrp <element>` | Switches an element on or off, such as `/prettyrp guild` |
 | `/prettyrp reset` | Follows Total RP 3's settings again |
 | `/prettyrp trp3 on` or `off` | Switches Total RP 3's own tooltip and reloads the interface |

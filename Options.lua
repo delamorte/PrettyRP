@@ -1,0 +1,57 @@
+-- PrettyRP's page in the game's options, under AddOns, made of the game's own
+-- checkboxes. Its Defaults button makes every element follow Total RP 3 again.
+local addonName, ns = ...
+
+local VARIABLE = "PrettyRP_"
+local category
+
+function ns.registerOptions()
+    if category or not (Settings and Settings.RegisterVerticalLayoutCategory) then return end
+    local page, layout = Settings.RegisterVerticalLayoutCategory("PrettyRP")
+
+    for _, element in ipairs(ns.ELEMENTS) do
+        local key = element.key
+        if element.section then
+            layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(element.section))
+        end
+        local setting = Settings.RegisterProxySetting(page, VARIABLE .. key, Settings.VarType.Boolean,
+            element.label, function() return ns.default(key) end,
+            function() return ns.shows(key) end,
+            function(shown) ns.set(key, shown) end)
+        Settings.CreateCheckbox(page, setting, element.tip)
+    end
+
+    local isOn = ns.trp3TooltipOn()
+    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("Total RP 3"))
+    layout:AddInitializer(CreateSettingsButtonInitializer("Total RP 3's own tooltip",
+        isOn and "Turn off" or "Turn on",
+        function() ns.setTRP3Tooltip(not isOn) end,
+        "PrettyRP only works while Total RP 3's own tooltip is off. This reloads the interface.", true))
+
+    Settings.RegisterAddOnCategory(page)
+    category = page
+
+    -- The Defaults button only changes boxes that look different, so choices
+    -- that match Total RP 3 for now are dropped here.
+    EventRegistry:RegisterCallback("Settings.CategoryDefaulted", function(_, defaulted)
+        if defaulted and defaulted:GetID() == page:GetID() then PrettyRPDB = {} end
+    end, addonName)
+    EventRegistry:RegisterCallback("Settings.Defaulted", function() PrettyRPDB = {} end, addonName)
+end
+
+-- Shows changes made by a command on a page that is already open.
+function ns.refreshOptions()
+    if not category then return end
+    for _, element in ipairs(ns.ELEMENTS) do Settings.NotifyUpdate(VARIABLE .. element.key) end
+end
+
+-- The game doesn't open its options in combat. False when there is no page.
+function ns.openOptions()
+    if not category then return false end
+    if InCombatLockdown() then
+        ns.say("the options can't open in combat. Try again afterwards.")
+    else
+        Settings.OpenToCategory(category:GetID())
+    end
+    return true
+end
