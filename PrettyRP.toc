@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: PrettyRP
+## Notes: Shows Total RP 3 profiles inside PrettyTooltip's player and pet tooltips, mounts included.
+## Version: 1.1.0
+## Category: Roleplay
+## IconTexture: Interface\AddOns\totalRP3\Resources\trp3minimap
+## Dependencies: totalRP3
+## SavedVariables: PrettyRPDB
+
+# PrettyTooltip is required, but deliberately not listed above. Tooltip callbacks run in the order they were
+# registered, and PrettyRP must add its lines before PrettyTooltip reads them. Listing it would load it first,
+# and new profiles would then show up one frame late.
+
+Settings.lua
+Profile.lua
+Core.lua
