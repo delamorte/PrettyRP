@@ -47,6 +47,10 @@ Elements: `name`, `icon`, `title`, `fulltitle`, `raceclass`, `guild`, `relation`
 - If another addon makes PrettyTooltip load before PrettyRP, profile lines can appear one frame late.
 - A player's target is shown with its game name, not its roleplay name.
 
+## Credits
+
+Written with [Claude](https://claude.com/claude-code), Anthropic's AI assistant.
+
 ## License
 
 [MIT](LICENSE). PrettyRP is not affiliated with PrettyTooltip or Total RP 3 and includes no code or art from either.
